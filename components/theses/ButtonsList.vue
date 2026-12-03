@@ -4,12 +4,11 @@
     <div class="buttons-header">
       <div class="buttons-header-title-container">
         <h2 class="buttons-header-title">{{ $t("theseView.access") }}</h2>
-        <!-- Bouton d'aide contextuelle (i) ouvrant le mémo court d'aide à l'accès dans un nouvel onglet -->
-        <v-btn class="info-button" :href="$t('docUrl.memoAcces')" target="_blank" flat
-               :title="$t('theseView.accesMemoTooltip')" :aria-label="$t('theseView.accesMemoTooltip')">
-          <v-icon size="22">mdi-information-outline</v-icon>
-          <span class="sr-only">{{ $t("theseView.accesMemoTooltip") }}</span>
-        </v-btn>
+        <!-- Aide contextuelle (i) ouvrant le mémo court d'aide à l'accès dans un nouvel onglet -->
+        <a :href="$t('docUrl.memoAcces')" target="_blank" class="info-link"
+           :title="$t('theseView.accesMemoTooltip')" :aria-label="$t('theseView.accesMemoTooltip')">
+          <img class="info-icon" :src="'/icone-information-' + colorMode + '.svg'" :alt="$t('theseView.accesMemoTooltip')" />
+        </a>
       </div>
       <button v-if="mobile" @click="closeOverlay" class="close-icon" elevation="0" color="transparent">
         <div class="close-overlay-icon-wrapper">
@@ -117,10 +116,12 @@
 <script setup>
 import { ref, defineAsyncComponent, toRaw } from "vue";
 import { useDisplay } from "vuetify";
+import { useColorMode } from '@vueuse/core';
 
 const { mobile } = useDisplay();
 const MessageBox = defineAsyncComponent(() => import('@/components/common/MessageBox.vue'));
 const messageBox = ref(null);
+const colorMode = useColorMode();
 
 const props = defineProps({
   boutonsAutres: {
@@ -177,7 +178,6 @@ function closeOverlay() {
 </script>
 
 <style scoped lang="scss">
-@use 'sass:map';
 @use "vuetify/settings";
 
 h4 {
@@ -200,12 +200,27 @@ h4 {
 .buttons-header-title-container {
   display: flex;
   align-items: center;
-
+  justify-content: space-between;
+  width: 100%
 }
 
-.info-button {
-  min-width: unset;
-  padding: 0 8px;
+.info-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  &:hover {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+.info-icon {
+  height: 24px;
+  width: 24px;
+  display: block;
+  color: rgb(var(--v-theme-text-dark-blue));
 }
 
 .buttons-header-title {
@@ -226,7 +241,7 @@ h4 {
   display: inline-flex;
   align-items: center;
 
-  @media #{ map.get(settings.$display-breakpoints, 'md-and-down')} {
+  @media #{ map-get(settings.$display-breakpoints, 'md-and-down')} {
     padding: unset;
     font-size: 16px;
   }
@@ -320,7 +335,7 @@ h4 {
   grid-column-start: 1;
   align-items: start;
 
-  @media #{ map.get(settings.$display-breakpoints, 'md-and-down')} {
+  @media #{ map-get(settings.$display-breakpoints, 'md-and-down')} {
     grid-column-start: unset;
   }
 }
@@ -335,7 +350,7 @@ h4 {
   padding: 0 10px;
   color: rgb(var(--v-theme-text-dark-blue));
 
-  @media #{ map.get(settings.$display-breakpoints, 'md-and-down')} {
+  @media #{ map-get(settings.$display-breakpoints, 'md-and-down')} {
     width: 100%;
     font-size: 16px;
     padding: 0 10px;
@@ -358,7 +373,7 @@ h4 {
   font-family: Roboto-Regular, sans-serif;
   color: rgb(var(--v-text-dark-blue));
 
-  @media #{ map.get(settings.$display-breakpoints, 'md-and-down')} {
+  @media #{ map-get(settings.$display-breakpoints, 'md-and-down')} {
     grid-column-start: unset;
   }
 }
