@@ -116,10 +116,12 @@
 <script setup>
 import { ref, defineAsyncComponent, toRaw } from "vue";
 import { useDisplay } from "vuetify";
+import { useColorMode } from '@vueuse/core';
 
 const { mobile } = useDisplay();
 const MessageBox = defineAsyncComponent(() => import('@/components/common/MessageBox.vue'));
 const messageBox = ref(null);
+const colorMode = useColorMode();
 
 const props = defineProps({
   boutonsAutres: {
@@ -218,6 +220,7 @@ h4 {
   height: 24px;
   width: 24px;
   display: block;
+  color: rgb(var(--v-theme-text-dark-blue));
 }
 
 .buttons-header-title {
